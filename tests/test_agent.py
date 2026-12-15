@@ -287,3 +287,10 @@ def test_parse_tool_call_reads_nested_arguments():
     fenced = '```json\n{"name": "check_pincode", "arguments": {"pincode": "641004"}}\n```'
     assert agent_utils.parse_tool_call(fenced) == ("check_pincode", {"pincode": "641004"})
     assert agent_utils.parse_tool_call("I will answer directly.") is None
+
+
+def test_trim_history_keeps_system_message():
+    msgs = [{"role": "system", "content": "S"}] + [{"role": "user", "content": f"m{i}"} for i in range(1, 10)]
+    assert [m["content"] for m in agent_utils.trim_history(msgs, 4)] == ["S", "m7", "m8", "m9"]
+    assert agent_utils.trim_history(msgs[:3], 4) == msgs[:3]
+    assert agent_utils.trim_history(msgs, 1) == msgs[:1]
