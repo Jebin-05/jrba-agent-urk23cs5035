@@ -1,0 +1,37 @@
+order_id,customer_id,pincode,items,amount,status,payment,promised_time,delivered_time
+KTS1001,C102,641045,1 x Mini Tiffin; 3 x Millet Meals,570,Delivered,Card,13:45,13:55
+KTS1002,C106,641041,1 x Filter Coffee; 2 x Curd Rice,210,Delivered,Card,08:30,08:40
+KTS1003,C108,641002,2 x Filter Coffee,90,Preparing,Card,08:00,
+KTS1004,C106,641041,3 x Millet Meals; 3 x Mini Tiffin,750,Delivered,Cash,08:30,09:22
+KTS1005,C107,641041,1 x Chapati Combo; 1 x Millet Meals; 1 x Curd Rice,380,Cancelled,UPI,08:00,
+KTS1006,C110,641011,3 x Millet Meals; 1 x South Indian Meals,620,Delivered,Cash,08:30,09:03
+KTS1007,C109,641012,2 x Curd Rice; 3 x Millet Meals,620,Delivered,Card,14:15,14:25
+KTS1008,C101,641011,3 x South Indian Meals,440,Cancelled,Card,20:00,
+KTS1009,C104,641002,3 x Filter Coffee; 3 x Millet Meals,570,Delivered,Card,14:15,14:03
+KTS1010,C106,641041,2 x Mini Tiffin; 3 x Millet Meals,660,Cancelled,Cash,09:15,
+KTS1011,C102,641045,1 x Millet Meals; 1 x Chapati Combo,300,Delivered,UPI,14:15,14:03
+KTS1012,C101,641011,1 x Curd Rice; 1 x Filter Coffee,120,Delivered,Card,12:30,12:18
+KTS1013,C106,641041,2 x Mini Tiffin,220,Delivered,UPI,20:45,21:18
+KTS1014,C109,641012,1 x Millet Meals,180,Preparing,Card,20:45,
+KTS1015,C102,641045,1 x Filter Coffee; 2 x South Indian Meals,340,Delivered,UPI,20:00,20:00
+KTS1016,C107,641041,3 x Mini Tiffin,310,Delivered,Card,08:30,08:48
+KTS1017,C101,641011,3 x Curd Rice,230,Delivered,Card,13:45,14:18
+KTS1018,C102,641045,1 x Millet Meals; 1 x Curd Rice,260,Delivered,Card,20:45,21:10
+KTS1019,C108,641002,1 x South Indian Meals; 1 x Mini Tiffin; 1 x Millet Meals,420,Delivered,Cash,08:00,07:48
+KTS1020,C104,641002,1 x Filter Coffee; 1 x Mini Tiffin,150,Preparing,UPI,20:00,
+KTS1021,C103,641011,2 x Millet Meals,340,Delivered,Cash,14:15,14:10
+KTS1022,C105,641005,1 x Chapati Combo,150,Delivered,Card,13:00,13:25
+KTS1023,C108,641002,3 x Chapati Combo,360,Delivered,Card,19:30,20:11
+KTS1024,C102,641045,1 x South Indian Meals,170,Preparing,Card,08:30,
+KTS1025,C107,641041,2 x Filter Coffee; 1 x South Indian Meals; 2 x Mini Tiffin,420,Delivered,UPI,20:00,20:41
+KTS1026,C102,641045,2 x Filter Coffee; 2 x Chapati Combo; 1 x South Indian Meals,450,Out for delivery,UPI,08:30,
+KTS1027,C107,641041,1 x Mini Tiffin,130,Out for delivery,UPI,13:45,
+KTS1028,C102,641045,2 x Chapati Combo; 2 x Filter Coffee; 1 x Mini Tiffin,400,Delivered,Cash,13:00,12:48
+KTS1029,C105,641005,1 x Mini Tiffin; 1 x Filter Coffee,160,Delivered,Card,08:00,07:55
+KTS1030,C106,641041,1 x Curd Rice; 3 x Filter Coffee,200,Delivered,Cash,13:45,14:37
+KTS1031,C107,641041,2 x Filter Coffee,100,Delivered,Cash,20:00,20:10
+KTS1032,C105,641005,1 x Mini Tiffin; 2 x Millet Meals,450,Delivered,Card,13:45,13:40
+KTS1033,C107,641041,2 x Curd Rice; 1 x Mini Tiffin,270,Delivered,UPI,20:00,19:55
+KTS1034,C110,641011,1 x Mini Tiffin,110,Delivered,Card,09:15,10:07
+KTS1035,C101,641011,2 x Curd Rice; 3 x South Indian Meals,560,Delivered,UPI,14:15,15:20
+KTS1036,C103,641011,1 x Curd Rice,90,Delivered,Card,20:00,20:25
