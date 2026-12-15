@@ -317,3 +317,8 @@ def test_is_repeated_call_compares_arguments():
 @pytest.mark.parametrize("text, tokens", [("", 0), ("abcd", 1), ("abcde", 2), ("Where is my order KTS1013?", 7)])
 def test_estimate_tokens_rounds_up(text, tokens):
     assert agent_utils.estimate_tokens(text) == tokens
+
+
+def test_redact_phone_keeps_last_four_digits_only():
+    assert agent_utils.redact_phone("Call 9876543210 or 044-2345678") == "Call XXXXXX3210 or 044-2345678"
+    assert agent_utils.redact_phone("Ref 1234567890") == "Ref 1234567890"  # not a mobile number
