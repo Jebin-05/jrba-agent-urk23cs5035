@@ -304,3 +304,11 @@ def test_should_stop_exactly_at_max_steps():
     response = {"content": "", "tool_calls": [{"name": "get_order", "arguments": {}}]}
     assert agent_utils.should_stop(6, 6, response) is True
     assert agent_utils.should_stop(5, 6, response) is False
+
+
+def test_is_repeated_call_compares_arguments():
+    a = {"name": "get_order", "arguments": {"order_id": "KTS1004"}}
+    b = {"name": "get_order", "arguments": {"order_id": "KTS1013"}}
+    assert agent_utils.is_repeated_call(a, b) is False
+    assert agent_utils.is_repeated_call(a, dict(a)) is True
+    assert agent_utils.is_repeated_call(None, a) is False
