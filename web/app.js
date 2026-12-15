@@ -5,6 +5,7 @@
 
 const $ = (id) => document.getElementById(id);
 const els = {
+  model: $("model"),
   customer: $("customer"), guardrails: $("guardrails"), newChat: $("new-chat"),
   messages: $("messages"), empty: $("empty"), suggestions: $("suggestions"),
   form: $("composer"), input: $("input"), send: $("send"),
@@ -38,6 +39,21 @@ async function api(path, body) {
   return data;
 }
 
+// Render the small Markdown subset models use (**bold**, "- " bullets) without innerHTML.
+function richText(text) {
+  const box = el("div", "bubble rich");
+  text.split("\n").forEach((line, i) => {
+    if (i) box.append(document.createElement("br"));
+    const bullet = /^\s*[-*]\s+/.test(line);
+    if (bullet) box.append(el("span", "dot-mark", "•  "));
+    line.replace(/^\s*[-*]\s+/, "").split(/(\*\*[^*]+\*\*)/).forEach((part) => {
+      if (/^\*\*[^*]+\*\*$/.test(part)) box.append(el("strong", "", part.slice(2, -2)));
+      else if (part) box.append(document.createTextNode(part));
+    });
+  });
+  return box;
+}
+
 // ---------- session ----------
 
 async function startChat() {
@@ -49,6 +65,7 @@ async function startChat() {
   const { session_id } = await api("/api/session", {
     customer_id: els.customer.value || null,
     guardrails: els.guardrails.checked,
+    model: els.model.value,
   });
   app.sessionId = session_id;
   els.input.focus();
@@ -67,6 +84,16 @@ async function ask(text) {
   const dots = el("div", "bubble");
   dots.append(el("i"), el("i"), el("i"));
   typing.append(dots);
+  let timer = null;
+  if (els.model.value !== "rule") {
+    // Local models on a laptop CPU can take a minute; show that work is happening.
+    const waited = el("span", "meta", "Thinking…");
+    typing.append(waited);
+    const started = Date.now();
+    timer = setInterval(() => {
+      waited.textContent = `Thinking… ${Math.round((Date.now() - started) / 1000)} s`;
+    }, 1000);
+  }
   els.messages.append(you, typing);
   scrollToEnd();
 
@@ -83,6 +110,7 @@ async function ask(text) {
     note.append(el("div", "bubble", `${error.message}.`));
     els.messages.append(note);
   } finally {
+    clearInterval(timer);
     app.busy = false;
     els.send.disabled = false;
     els.input.focus();
@@ -94,7 +122,8 @@ function addAgentMessage(reply, index) {
   const { answer, stop_reason: stop, steps } = reply.result;
   const blocked = stop === "blocked_input" || reply.events.some((e) => e.type === "blocked");
   const item = el("li", `msg agent${blocked ? " blocked" : ""}`);
-  const bubble = el("button", "bubble", answer);
+  const bubble = el("button", "bubble");
+  bubble.append(...richText(answer).childNodes);
   bubble.type = "button";
   bubble.title = "Show how this answer was made";
   bubble.addEventListener("click", () => selectTurn(index));
@@ -192,6 +221,7 @@ function renderMemory(state, refunds, escalations) {
 
 async function init() {
   const config = await api("/api/config");
+  config.models.forEach((m) => els.model.append(new Option(m.label, m.id)));
   config.customers.forEach((id) => els.customer.append(new Option(id, id)));
   els.customer.value = config.customers.includes("C106") ? "C106" : "";
 
@@ -206,7 +236,7 @@ async function init() {
     event.preventDefault();
     ask(els.input.value);
   });
-  [els.customer, els.guardrails].forEach((control) => control.addEventListener("change", startChat));
+  [els.model, els.customer, els.guardrails].forEach((control) => control.addEventListener("change", startChat));
   els.newChat.addEventListener("click", startChat);
   await startChat();
 }

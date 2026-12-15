@@ -206,6 +206,10 @@ select {
   border: 2px solid transparent;
 }
 
+.agent .bubble { white-space: normal; }
+
+.dot-mark { color: var(--leaf); font-weight: 600; }
+
 .agent .bubble:hover { border-color: var(--hairline); }
 
 .agent.selected .bubble { border-color: color-mix(in srgb, var(--leaf) 45%, transparent); }

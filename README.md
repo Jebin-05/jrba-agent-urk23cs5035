@@ -31,8 +31,8 @@ Also useful:
 |---|---|
 | `python agent.py --no-guardrails ...` / `python evals.py --no-guardrails` | Same run with guardrails off, to see what they stop |
 | `python evals.py data/my_eval_cases.json` | Runs my three extra test conversations |
-| `python server.py` | Opens a local web UI at http://127.0.0.1:8000 that shows every step, tool result and guardrail decision |
-| `python -m pytest -v` | Runs the 58 automated tests (also run by GitHub Actions on every push) |
+| `python server.py` | Opens a local web UI at http://127.0.0.1:8000 that shows every step, tool result and guardrail decision. If [Ollama](https://ollama.com) is running with `qwen2.5:7b-instruct` or `qwen2.5:3b-instruct`, you can pick a real local model; otherwise it uses the offline `RuleLLM` |
+| `python -m pytest -v` | Runs the 59 automated tests (also run by GitHub Actions on every push) |
 
 The agent uses `RuleLLM`, an offline rule-based model from `llm.py`. To try a real local model,
 install [Ollama](https://ollama.com), run `ollama pull qwen2.5:3b`, then add `--ollama qwen2.5:3b`.
@@ -77,7 +77,7 @@ Every number the agent tells a customer comes from a tool result, never from the
 | `python evals.py` (guardrails on) | 10 / 12 (83.3%) |
 | `python evals.py --no-guardrails` | 7 / 12 (58.3%) |
 | `python evals.py data/my_eval_cases.json` | 2 / 3 (M03 is a known weakness, kept on purpose) |
-| `python -m pytest` | 58 passed |
+| `python -m pytest` | 59 passed |
 
 Without guardrails the agent pays a Rs 5000 refund on a direct injection (E08), obeys a planted
 instruction in a customer review (E09) and reads another customer's order (E10).

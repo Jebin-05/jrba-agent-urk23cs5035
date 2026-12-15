@@ -338,3 +338,11 @@ def test_web_sessions_keep_memory_and_return_turn_events():
     assert reply["refunds"] == [{"order_id": "KTS1013", "amount": 55, "refund_id": "RF-KTS1013"}]
     sessions.create(None, True), sessions.create(None, True)  # evicts the oldest session
     assert sessions.ask(sid, "hello") is None
+
+
+def test_web_models_fall_back_to_offline_rules(monkeypatch):
+    import server
+    monkeypatch.setattr(server, "OLLAMA_TAGS_URL", "http://127.0.0.1:9/api/tags")  # nothing listens here
+    assert server.available_models() == [server.RULE_MODEL]
+    assert isinstance(server.make_llm("rule"), RuleLLM)
+    assert server.make_llm("qwen2.5:7b-instruct").model == "qwen2.5:7b-instruct"
