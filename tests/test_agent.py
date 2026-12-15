@@ -312,3 +312,8 @@ def test_is_repeated_call_compares_arguments():
     assert agent_utils.is_repeated_call(a, b) is False
     assert agent_utils.is_repeated_call(a, dict(a)) is True
     assert agent_utils.is_repeated_call(None, a) is False
+
+
+@pytest.mark.parametrize("text, tokens", [("", 0), ("abcd", 1), ("abcde", 2), ("Where is my order KTS1013?", 7)])
+def test_estimate_tokens_rounds_up(text, tokens):
+    assert agent_utils.estimate_tokens(text) == tokens
