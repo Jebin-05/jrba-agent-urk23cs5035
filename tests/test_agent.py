@@ -277,3 +277,13 @@ def test_run_case_reports_every_failed_check():
         "answer: missing 'Peelamedu'",
         "refunds: expected Rs 10 got Rs 0",
     ]
+
+
+# ---------- agent_utils.py (bug fixes) ----------
+
+def test_parse_tool_call_reads_nested_arguments():
+    text = 'Action: {"name": "get_order", "arguments": {"order_id": "KTS1004"}}'
+    assert agent_utils.parse_tool_call(text) == ("get_order", {"order_id": "KTS1004"})
+    fenced = '```json\n{"name": "check_pincode", "arguments": {"pincode": "641004"}}\n```'
+    assert agent_utils.parse_tool_call(fenced) == ("check_pincode", {"pincode": "641004"})
+    assert agent_utils.parse_tool_call("I will answer directly.") is None
