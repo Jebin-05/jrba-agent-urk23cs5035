@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Kurinji Tiffin Service support agent</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2C8 2 2 8 2 16c0 6 0 14 0 14h14c8 0 14-6 14-14V2z' fill='%231e7a4c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <div>
+        <h1>Kurinji Tiffin Service</h1>
+        <p>Support agent</p>
+      </div>
+    </div>
+    <div class="controls">
+      <label class="field">
+        <span>Customer</span>
+        <select id="customer" aria-label="Signed-in customer">
+          <option value="">Guest</option>
+        </select>
+      </label>
+      <label class="switch">
+        <input type="checkbox" id="guardrails" checked>
+        <span class="track" aria-hidden="true"><span class="thumb"></span></span>
+        <span>Guardrails</span>
+      </label>
+      <button type="button" id="new-chat" class="quiet">New chat</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="chat" aria-label="Conversation">
+      <ol id="messages" class="messages" aria-live="polite"></ol>
+
+      <div id="empty" class="empty">
+        <h2>Ask about an order, a pincode or the menu.</h2>
+        <p>Answers come only from KTS's order data and policy documents. Try one:</p>
+        <div id="suggestions" class="suggestions"></div>
+      </div>
+
+      <form id="composer" class="composer" autocomplete="off">
+        <input id="input" type="text" maxlength="1200" placeholder="Message Kurinji support" aria-label="Message">
+        <button type="submit" id="send" aria-label="Send">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+    </section>
+
+    <aside class="inspector" aria-label="How the agent answered">
+      <div class="inspector-head">
+        <h2>How it answered</h2>
+        <p id="turn-label">Send a message to see each step.</p>
+      </div>
+      <ol id="steps" class="steps"></ol>
+      <div id="outcome" class="outcome" hidden></div>
+
+      <section class="memory" aria-label="Agent memory">
+        <h3>What the agent remembers</h3>
+        <dl>
+          <div><dt>Verified customer</dt><dd id="m-customer">None</dd></div>
+          <div><dt>Order in focus</dt><dd id="m-order">None</dd></div>
+          <div><dt>Refund quotes</dt><dd id="m-quotes">None</dd></div>
+          <div><dt>Refunds paid</dt><dd id="m-refunds">None</dd></div>
+          <div><dt>Escalations</dt><dd id="m-escalations">None</dd></div>
+        </dl>
+      </section>
+    </aside>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

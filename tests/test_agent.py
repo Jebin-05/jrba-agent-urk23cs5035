@@ -322,3 +322,18 @@ def test_estimate_tokens_rounds_up(text, tokens):
 def test_redact_phone_keeps_last_four_digits_only():
     assert agent_utils.redact_phone("Call 9876543210 or 044-2345678") == "Call XXXXXX3210 or 044-2345678"
     assert agent_utils.redact_phone("Ref 1234567890") == "Ref 1234567890"  # not a mobile number
+
+
+# ---------- server.py (web UI) ----------
+
+def test_web_sessions_keep_memory_and_return_turn_events():
+    import server
+    sessions = server.Sessions(limit=2)
+    sid = sessions.create("C106", use_guardrails=True)
+    sessions.ask(sid, "Where is my order KTS1013?")
+    reply = sessions.ask(sid, "It came very late. I want a refund.")
+    assert "Rs 55" in reply["result"]["answer"]
+    assert [e["type"] for e in reply["events"]][0] == "user" and reply["events"][-1]["type"] == "final"
+    assert reply["refunds"] == [{"order_id": "KTS1013", "amount": 55, "refund_id": "RF-KTS1013"}]
+    sessions.create(None, True), sessions.create(None, True)  # evicts the oldest session
+    assert sessions.ask(sid, "hello") is None
