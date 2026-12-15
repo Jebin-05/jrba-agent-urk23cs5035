@@ -136,6 +136,7 @@ class Agent:
                 f.write(json.dumps(event, ensure_ascii=False) + "\n")
 
 
+# AI-assisted (Claude), checked by me
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Chat with the Kurinji Tiffin Service support agent.")
     parser.add_argument("--customer", help="verified customer id, e.g. C106")

@@ -78,6 +78,7 @@ def customer_ids() -> tuple[str, ...]:
     return tuple(sorted({row["customer_id"] for row in Toolbox().orders.values()}))
 
 
+# AI-assisted (Claude), checked by me
 class Handler(BaseHTTPRequestHandler):
     sessions = Sessions()
     server_version = "KTSAgent/1.0"
@@ -149,6 +150,7 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
+# AI-assisted (Claude), checked by me
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Run the support agent web UI on this computer.")
     parser.add_argument("--port", type=int, default=8000)

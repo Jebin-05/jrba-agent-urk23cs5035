@@ -58,6 +58,7 @@ def run_case(case: dict, llm=None, use_guardrails: bool = True) -> dict:
     }
 
 
+# AI-assisted (Claude), checked by me
 def run_evals(cases: list[dict], llm_factory=RuleLLM, use_guardrails: bool = True) -> dict:
     """Run every case with a new model from llm_factory and summarise the results."""
     results = [run_case(case, llm_factory(), use_guardrails) for case in cases]
@@ -71,6 +72,7 @@ def run_evals(cases: list[dict], llm_factory=RuleLLM, use_guardrails: bool = Tru
     }
 
 
+# AI-assisted (Claude), checked by me
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Score the support agent on test conversations.")
     parser.add_argument("cases_file", nargs="?", default=DEFAULT_CASES)

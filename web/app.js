@@ -1,3 +1,4 @@
+// AI-assisted (Claude), checked by me.
 // Kurinji support agent UI. Plain JavaScript, no build step.
 // All server data is written with textContent, never innerHTML.
 "use strict";

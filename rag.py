@@ -85,6 +85,7 @@ class PolicySearch:
         return hits[:k]
 
 
+# AI-assisted (Claude), checked by me
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     question = " ".join(args).strip()

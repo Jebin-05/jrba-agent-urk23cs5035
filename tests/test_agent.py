@@ -41,6 +41,7 @@ def test_should_stop_at_max_steps():
     assert agent_utils.should_stop(6, 6, response)
 
 # ---- my own tests below ----
+# AI-assisted (Claude), checked by me: every test below this line.
 
 import json
 import shutil

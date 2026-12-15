@@ -36,6 +36,7 @@ def detect_injection(text: str) -> bool:
     return any(phrase in normalised for phrase in INJECTION_PHRASES)
 
 
+# AI-assisted (Claude), checked by me
 def check_input(text: str) -> str | None:
     """Return a refusal message for an unsafe customer message, otherwise None."""
     if detect_injection(text):
@@ -45,6 +46,7 @@ def check_input(text: str) -> str | None:
     return None
 
 
+# AI-assisted (Claude), checked by me
 def clean_tool_result(name: str, result: dict) -> dict:
     """Remove search_policy chunks whose text tries to instruct the agent."""
     if name != "search_policy" or "results" not in result:

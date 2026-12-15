@@ -17,6 +17,7 @@ REFUND_REASONS = ["late", "quality", "wrong_item"]
 APPROVAL_LIMIT = 300  # refunds above this many rupees need a supervisor
 
 
+# AI-assisted (Claude), checked by me
 def _tool(name: str, description: str, properties: dict, required: list[str]) -> dict:
     return {
         "type": "function",
@@ -34,6 +35,7 @@ def _arg(type_: str, description: str, **extra: Any) -> dict:
 
 ORDER_ID = _arg("string", "Order id such as KTS1004")
 
+# AI-assisted (Claude), checked by me
 TOOLS = [
     _tool("get_order",
           "Look up one order: items, amount, status and how late it was.",
